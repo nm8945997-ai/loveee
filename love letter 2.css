@@ -1,0 +1,111 @@
+/* --- LAYOUT --- */
+body {
+  background-color: #f0e6f6;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.background-text {
+  text-align: center;
+  font-family: 'Dancing Script', cursive;
+  font-size: 4rem; 
+  font-weight: bold;
+  margin-bottom: 20px;
+  background: linear-gradient(to bottom, #d9534f 0%, #f5a3a2 50%, #ffffff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(4px 4px 8px rgba(0,0,0,0.1));
+}
+
+.slide-in { opacity: 0; transform: translateX(-100px); animation: slideRight 1.5s ease-out forwards; }
+@keyframes slideRight { to { opacity: 1; transform: translateX(0); } }
+
+.highlight {
+  background: linear-gradient(120deg, rgba(255, 182, 193, 0.7) 0%, rgba(255, 182, 193, 0.7) 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 45%;
+  background-position: 0 85%;
+  padding: 0 6px;
+  border-radius: 4px;
+}
+
+.envlope-wrapper { position: relative; width: 280px; height: 200px; margin: 40px 0; z-index: 10; }
+#envelope {
+  position: relative; width: 100%; height: 180px; background-color: #d9534f;
+  border-bottom-left-radius: 6px; border-bottom-right-radius: 6px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+.front { position: absolute; width: 0; height: 0; z-index: 20; }
+.flap { border-left: 140px solid transparent; border-right: 140px solid transparent; border-bottom: 82px solid transparent; border-top: 98px solid #d9534f; transform-origin: top; z-index: 25; transition: transform 0.4s ease; }
+.pocket { border-left: 140px solid #f5a3a2; border-right: 140px solid #f5a3a2; border-bottom: 90px solid #ff6f61; border-top: 90px solid transparent; border-bottom-left-radius: 6px; border-bottom-right-radius: 6px; z-index: 20; }
+
+.open .flap { transform: rotateX(180deg); z-index: 5; }
+.close .flap { transform: rotateX(0deg); z-index: 25; transition-delay: 0.6s; }
+
+.letter {
+  position: absolute; background-color: #fff; width: 90%; height: 80%;
+  top: 10%; left: 5%; border-radius: 6px; transition: all 0.8s ease-in-out;
+  padding: 20px; box-sizing: border-box; z-index: 15; opacity: 0;
+}
+.open .letter {
+  opacity: 1; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 450px; height: 380px; z-index: 1000; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.letter-content { 
+    font-family: "Dancing Script", cursive; 
+    text-align: center; 
+    position: relative;
+    height: 100%;
+}
+
+/* --- THE STICKER (WITHOUT BACKGROUND) --- */
+.love-sticker {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    width: 90px;
+    height: auto;
+    transform: rotate(12deg);
+    /* THIS REMOVES THE WHITE BACKGROUND */
+    mix-blend-mode: multiply; 
+    opacity: 0.9;
+    z-index: 1001;
+}
+
+.to-text { font-size: 1.4rem; text-align: left; margin-bottom: 10px; }
+.main-text { font-size: 1.8rem; line-height: 1.6; margin: 15px 0; color: #333; }
+.footer-text { font-size: 1.8rem; text-align: right; margin-top: 20px; color: #d9534f; font-weight: bold; }
+
+/* --- FULL SCREEN ANIMATIONS --- */
+#animation-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999; }
+.falling-cat { position: absolute; width: 60px; border-radius: 50%; }
+@keyframes fall {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+.rising-heart { position: absolute; width: 20px; height: 20px; background: #e60073; transform: rotate(-45deg); opacity: 0; }
+.rising-heart::before, .rising-heart::after {
+  content: ""; position: absolute; width: 20px; height: 20px; background: #e60073; border-radius: 50%;
+}
+.rising-heart::before { top: -10px; left: 0; }
+.rising-heart::after { left: 10px; top: 0; }
+
+@keyframes floatUp {
+  0% { transform: translateY(110vh) rotate(-45deg) scale(0.5); opacity: 0; }
+  20% { opacity: 0.8; }
+  100% { transform: translateY(-20vh) rotate(-45deg) scale(1.5); opacity: 0; }
+}
+
+.reset { text-align: center; margin-top: 20px; z-index: 5; }
+.reset button { font-weight: 800; background-color: white; border: solid 2px #d9534f; border-radius: 4px; color: #d9534f; padding: 12px 24px; cursor: pointer; margin: 0 10px; }
+.reset button:hover { background-color: #d9534f; color: #fff; }
+.fade-appearance { opacity: 0; animation: fadeIn 1.5s ease-in forwards; animation-delay: 1.2s; }
+@keyframes fadeIn { to { opacity: 1; } }
